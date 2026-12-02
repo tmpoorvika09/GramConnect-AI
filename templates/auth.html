@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block title %}Account | GramConnect AI{% endblock %}
+
+{% block content %}
+
+<section class="auth-section">
+
+    <div class="auth-intro">
+
+        <span class="eyebrow">GRAMCONNECT AI</span>
+
+        <h1>
+            Your voice can make
+            a difference.
+        </h1>
+
+        <p>
+            Connect with your Gram Panchayat and help
+            improve your village through a simple digital platform.
+        </p>
+
+        <div class="auth-message">
+            Every complaint matters. Every voice counts.
+        </div>
+
+    </div>
+
+
+    <div class="auth-card">
+
+        {% if mode == "register" %}
+
+            <h2>Create Your Account</h2>
+
+            <p>Join the GramConnect citizen community.</p>
+
+        {% else %}
+
+            <h2>Welcome Back!</h2>
+
+            <p>Login to access your citizen dashboard.</p>
+
+        {% endif %}
+
+
+        <form method="POST">
+
+            {% if mode == "register" %}
+
+                <label>Full Name</label>
+
+                <input type="text"
+                       name="name"
+                       class="form-control"
+                       placeholder="Enter your full name"
+                       required>
+
+                <label class="mt-3">Phone Number</label>
+
+                <input type="tel"
+                       name="phone"
+                       class="form-control"
+                       placeholder="Enter your phone number">
+
+            {% endif %}
+
+
+            <label class="mt-3">Email Address</label>
+
+            <input type="email"
+                   name="email"
+                   class="form-control"
+                   placeholder="Enter your email"
+                   required>
+
+
+            <label class="mt-3">Password</label>
+
+            <input type="password"
+                   name="password"
+                   class="form-control"
+                   placeholder="Minimum 8 characters"
+                   minlength="8"
+                   required>
+
+
+            <button type="submit" class="btn btn-main w-100 mt-4">
+
+                {% if mode == "register" %}
+                    Create Account →
+                {% else %}
+                    Login →
+                {% endif %}
+
+            </button>
+
+        </form>
+
+
+        <div class="auth-switch">
+
+            {% if mode == "register" %}
+
+                Already have an account?
+
+                <a href="{{ url_for('login') }}">Login</a>
+
+            {% else %}
+
+                New to GramConnect?
+
+                <a href="{{ url_for('register') }}">
+                    Create Account
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,433 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register Complaint | GramConnect AI</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+
+</head>
+
+<body class="registration-body">
+
+<header class="gc-navbar">
+    <a href="{{ url_for('home') }}" class="gc-brand">
+        <span class="gc-brand-icon"><i class="bi bi-buildings"></i></span>
+        <span>GramConnect <small>AI</small></span>
+    </a>
+
+    <a href="{{ url_for('home') }}" class="gc-back">
+        <i class="bi bi-arrow-left"></i> Back to Home
+    </a>
+</header>
+
+<main class="gc-page">
+
+    <section class="gc-heading">
+        <span class="gc-eyebrow">
+            <i class="bi bi-heart-fill"></i>
+            Your Voice. Your Village.
+        </span>
+
+        <h1>Register a <span>Complaint</span></h1>
+
+        <p>Help us understand the problem. Together, we can build a better village.</p>
+    </section>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <section class="gc-wizard">
+
+        <!-- PROGRESS -->
+        <div class="gc-progress">
+
+            <div class="gc-progress-step active" data-progress-step="1">
+                <div class="gc-progress-icon">1</div>
+                <span>Complaint</span>
+            </div>
+
+            <div class="gc-progress-line"></div>
+
+            <div class="gc-progress-step" data-progress-step="2">
+                <div class="gc-progress-icon">2</div>
+                <span>Location</span>
+            </div>
+
+            <div class="gc-progress-line"></div>
+
+            <div class="gc-progress-step" data-progress-step="3">
+                <div class="gc-progress-icon">3</div>
+                <span>Photographs</span>
+            </div>
+
+            <div class="gc-progress-line"></div>
+
+            <div class="gc-progress-step" data-progress-step="4">
+                <div class="gc-progress-icon">4</div>
+                <span>Review</span>
+            </div>
+
+        </div>
+
+        <div class="gc-progress-track">
+            <div id="progressFill"></div>
+        </div>
+
+        <!-- MAIN FORM -->
+        <form id="complaintForm"
+              action="{{ url_for('register_complaint') }}"
+              method="POST"
+              enctype="multipart/form-data"
+              novalidate>
+
+            <!-- STEP 1 -->
+            <section class="gc-panel active" data-step-panel="1">
+
+                <div class="gc-panel-heading">
+                    <div class="gc-heading-icon"><i class="bi bi-card-text"></i></div>
+                    <div>
+                        <span class="gc-step-label">STEP 01</span>
+                        <h2>Complaint Information</h2>
+                        <p>Tell us what needs attention in your village.</p>
+                    </div>
+                </div>
+
+                <div class="gc-field">
+                    <label for="title">Complaint Title <span>*</span></label>
+
+                    <input type="text"
+                           id="title"
+                           name="title"
+                           maxlength="150"
+                           placeholder="Example: Damaged road near government school"
+                           required>
+                </div>
+
+                <div class="gc-field">
+                    <label>Choose Complaint Category <span>*</span></label>
+                    <p class="gc-field-help">Select the category that best describes your problem.</p>
+
+                    <div class="gc-category-grid">
+
+                        <button type="button" class="gc-category" data-category="Road">
+                            <i class="bi bi-cone-striped"></i>
+                            <span>Roads</span>
+                            <small>Road damage and repairs</small>
+                        </button>
+
+                        <button type="button" class="gc-category" data-category="Water">
+                            <i class="bi bi-droplet"></i>
+                            <span>Water</span>
+                            <small>Water supply problems</small>
+                        </button>
+
+                        <button type="button" class="gc-category" data-category="Electricity">
+                            <i class="bi bi-lightning-charge"></i>
+                            <span>Electricity</span>
+                            <small>Power and streetlights</small>
+                        </button>
+
+                        <button type="button" class="gc-category" data-category="Drainage">
+                            <i class="bi bi-water"></i>
+                            <span>Drainage</span>
+                            <small>Blocked drains and sewage</small>
+                        </button>
+
+                        <button type="button" class="gc-category" data-category="Sanitation">
+                            <i class="bi bi-stars"></i>
+                            <span>Sanitation</span>
+                            <small>Cleanliness and hygiene</small>
+                        </button>
+
+                        <button type="button" class="gc-category" data-category="Waste Management">
+                            <i class="bi bi-recycle"></i>
+                            <span>Waste Management</span>
+                            <small>Garbage collection</small>
+                        </button>
+
+                        <button type="button" class="gc-category" data-category="Public Facilities">
+                            <i class="bi bi-building"></i>
+                            <span>Public Facilities</span>
+                            <small>Community facilities</small>
+                        </button>
+
+                        <button type="button" class="gc-category" data-category="Other">
+                            <i class="bi bi-three-dots-circle"></i>
+                            <span>Other Issues</span>
+                            <small>Other village problems</small>
+                        </button>
+
+                    </div>
+
+                    <input type="hidden" name="category" id="category" required>
+
+                    <div id="categoryError" class="gc-error"></div>
+                </div>
+
+            </section>
+
+            <!-- STEP 2 -->
+            <section class="gc-panel" data-step-panel="2">
+
+                <div class="gc-panel-heading">
+                    <div class="gc-heading-icon"><i class="bi bi-geo-alt"></i></div>
+                    <div>
+                        <span class="gc-step-label">STEP 02</span>
+                        <h2>Location & Description</h2>
+                        <p>Tell us exactly where the issue is happening.</p>
+                    </div>
+                </div>
+
+                <div class="gc-form-grid">
+
+                    <div class="gc-field">
+                        <label for="village">Village Name <span>*</span></label>
+                        <input type="text"
+                               id="village"
+                               name="village"
+                               placeholder="Enter village name"
+                               required>
+                    </div>
+
+                    <div class="gc-field">
+                        <label for="gram_panchayat">Gram Panchayat <span>*</span></label>
+                        <input type="text"
+                               id="gram_panchayat"
+                               name="gram_panchayat"
+                               placeholder="Enter Gram Panchayat"
+                               required>
+                    </div>
+
+                    <div class="gc-field">
+                        <label for="ward">Ward Number <span>*</span></label>
+                        <input type="text"
+                               id="ward"
+                               name="ward"
+                               placeholder="Enter ward number"
+                               required>
+                    </div>
+
+                    <div class="gc-field">
+                        <label for="landmark">Nearby Landmark</label>
+                        <input type="text"
+                               id="landmark"
+                               name="landmark"
+                               placeholder="Example: Near government school">
+                    </div>
+
+                </div>
+
+                <div class="gc-field gc-description-field">
+                    <div class="gc-label-row">
+                        <label for="description">Detailed Problem Description <span>*</span></label>
+                        <span><b id="charCount">0</b>/3000</span>
+                    </div>
+
+                    <textarea id="description"
+                              name="description"
+                              maxlength="3000"
+                              rows="7"
+                              placeholder="Explain the problem in detail. When did it start? Where exactly is it happening? How is it affecting the people in your village?"
+                              required></textarea>
+
+                    <small class="gc-help">
+                        <i class="bi bi-lightbulb"></i>
+                        Include useful details so the officials can understand the issue.
+                    </small>
+                </div>
+
+            </section>
+
+            <!-- STEP 3 -->
+            <section class="gc-panel" data-step-panel="3">
+
+                <div class="gc-panel-heading">
+                    <div class="gc-heading-icon"><i class="bi bi-camera"></i></div>
+                    <div>
+                        <span class="gc-step-label">STEP 03</span>
+                        <h2>Upload Photographs</h2>
+                        <p>Show us the issue through clear photographs.</p>
+                    </div>
+                </div>
+
+                <div class="gc-upload" id="dropZone">
+
+                    <div class="gc-upload-icon">
+                        <i class="bi bi-cloud-arrow-up"></i>
+                    </div>
+
+                    <h3>Drag and drop your photos here</h3>
+
+                    <p>or browse from your computer or mobile</p>
+
+                    <button type="button" class="gc-browse" id="browseBtn">
+                        <i class="bi bi-folder2-open"></i>
+                        Browse Photos
+                    </button>
+
+                    <input type="file"
+                           id="photoInput"
+                           name="photos"
+                           accept="image/jpeg,image/png,image/webp"
+                           multiple
+                           hidden>
+
+                    <div class="gc-upload-info">
+                        JPG, PNG, WEBP · Maximum 5 photos · 5 MB per photo
+                    </div>
+
+                </div>
+
+                <div id="photoError" class="gc-error"></div>
+
+                <div class="gc-photo-heading">
+                    <h3>Selected Photographs</h3>
+                    <span id="photoCount">0 / 5</span>
+                </div>
+
+                <div id="previewGrid" class="gc-photo-grid"></div>
+
+                <div class="gc-upload-tip">
+                    <i class="bi bi-info-circle"></i>
+                    <span>Photos are optional, but they can help officials understand the issue.</span>
+                </div>
+
+            </section>
+
+            <!-- STEP 4 -->
+            <section class="gc-panel" data-step-panel="4">
+
+                <div class="gc-panel-heading">
+                    <div class="gc-heading-icon"><i class="bi bi-check2-circle"></i></div>
+                    <div>
+                        <span class="gc-step-label">STEP 04</span>
+                        <h2>Review & Submit</h2>
+                        <p>Check your information before sending the complaint.</p>
+                    </div>
+                </div>
+
+                <div class="gc-review-card">
+
+                    <div class="gc-review-header">
+                        <div><i class="bi bi-card-text"></i> Complaint Information</div>
+                        <button type="button" class="gc-edit" data-edit="1">Edit <i class="bi bi-pencil"></i></button>
+                    </div>
+
+                    <div class="gc-review-body">
+                        <small>COMPLAINT TITLE</small>
+                        <p id="reviewTitle">—</p>
+
+                        <small>CATEGORY</small>
+                        <p id="reviewCategory">—</p>
+                    </div>
+
+                </div>
+
+                <div class="gc-review-card">
+
+                    <div class="gc-review-header">
+                        <div><i class="bi bi-geo-alt"></i> Location & Description</div>
+                        <button type="button" class="gc-edit" data-edit="2">Edit <i class="bi bi-pencil"></i></button>
+                    </div>
+
+                    <div class="gc-review-body">
+
+                        <div class="gc-review-grid">
+                            <div>
+                                <small>VILLAGE</small>
+                                <p id="reviewVillage">—</p>
+                            </div>
+
+                            <div>
+                                <small>GRAM PANCHAYAT</small>
+                                <p id="reviewPanchayat">—</p>
+                            </div>
+
+                            <div>
+                                <small>WARD NUMBER</small>
+                                <p id="reviewWard">—</p>
+                            </div>
+
+                            <div>
+                                <small>LANDMARK</small>
+                                <p id="reviewLandmark">—</p>
+                            </div>
+                        </div>
+
+                        <small>PROBLEM DESCRIPTION</small>
+                        <p id="reviewDescription" class="gc-review-description">—</p>
+
+                    </div>
+
+                </div>
+
+                <div class="gc-review-card">
+
+                    <div class="gc-review-header">
+                        <div><i class="bi bi-images"></i> Photographs</div>
+                        <button type="button" class="gc-edit" data-edit="3">Edit <i class="bi bi-pencil"></i></button>
+                    </div>
+
+                    <div class="gc-review-body">
+                        <div id="reviewPhotos" class="gc-review-photos">No photos selected</div>
+                    </div>
+
+                </div>
+
+                <label class="gc-confirm">
+                    <input type="checkbox" id="confirmDetails">
+                    <span>I confirm that the information provided is correct.</span>
+                </label>
+
+                <div id="confirmError" class="gc-error"></div>
+
+            </section>
+
+            <!-- NAVIGATION -->
+            <div class="gc-navigation">
+
+                <button type="button" id="previousBtn" class="gc-previous" disabled>
+                    <i class="bi bi-arrow-left"></i> Previous
+                </button>
+
+                <span id="stepCounter">Step 1 of 4</span>
+
+                <button type="button" id="nextBtn" class="gc-next">
+                    Continue <i class="bi bi-arrow-right"></i>
+                </button>
+
+                <button type="submit" id="submitBtn" class="gc-submit" hidden>
+                    <i class="bi bi-send"></i> Submit Complaint
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+    <p class="gc-privacy">
+        <i class="bi bi-shield-check"></i>
+        Your complaint information is handled responsibly.
+    </p>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/register.js') }}"></script>
+
+</body>
+</html>

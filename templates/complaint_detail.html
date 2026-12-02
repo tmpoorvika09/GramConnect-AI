@@ -1,0 +1,195 @@
+
+{% extends "base.html" %}
+
+{% block title %}Complaint Tracking | GramConnect AI{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-page container">
+
+    {% if session.get('role') == 'official' %}
+        <a href="{{ url_for('official_dashboard') }}" class="back-link">
+            ← Back to Official Dashboard
+        </a>
+    {% else %}
+        <a href="{{ url_for('citizen_dashboard') }}" class="back-link">
+            ← Back to Dashboard
+        </a>
+    {% endif %}
+
+    <div class="detail-heading">
+        <div>
+            <span class="eyebrow">COMPLAINT TRACKING</span>
+            <h1>{{ complaint.title }}</h1>
+            <p>Tracking ID: {{ complaint.tracking_code }}</p>
+        </div>
+
+        <span class="status-badge">{{ complaint.status }}</span>
+    </div>
+
+    <div class="detail-layout">
+
+        <div>
+
+            <div class="detail-card">
+                <h3>Complaint Information</h3>
+
+                <div class="detail-grid">
+                    <div>
+                        <small>CATEGORY</small>
+                        <b>{{ complaint.category }}</b>
+                    </div>
+
+                    <div>
+                        <small>PRIORITY</small>
+                        <b>{{ complaint.priority }}</b>
+                    </div>
+
+                    <div>
+                        <small>VILLAGE</small>
+                        <b>{{ complaint.village }}</b>
+                    </div>
+
+                    <div>
+                        <small>GRAM PANCHAYAT</small>
+                        <b>{{ complaint.gram_panchayat }}</b>
+                    </div>
+
+                    <div>
+                        <small>WARD</small>
+                        <b>{{ complaint.ward or 'Not provided' }}</b>
+                    </div>
+
+                    <div>
+                        <small>LANDMARK</small>
+                        <b>{{ complaint.landmark or 'Not provided' }}</b>
+                    </div>
+                </div>
+
+                <hr>
+
+                <small>DESCRIPTION</small>
+                <p>{{ complaint.description }}</p>
+            </div>
+
+            {% if photos %}
+            <div class="detail-card">
+                <h3>Citizen Complaint Photographs</h3>
+
+                <div class="photo-gallery">
+                    {% for photo in photos %}
+                        <img
+                            src="{{ url_for('uploaded_file', filename=photo.filename) }}"
+                            alt="Citizen complaint photograph">
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="detail-card">
+                <h3>AI Assessment</h3>
+                <p>{{ complaint.ai_summary }}</p>
+                <small>AI suggestions should be verified by an official.</small>
+            </div>
+
+            {% if session.get('role') == 'official' %}
+
+            <!-- OFFICIAL REPLY FORM -->
+
+            <div class="detail-card">
+                <h3>Resolve Complaint & Reply to Citizen</h3>
+
+                <p>
+                    Describe the completed work and upload a photograph
+                    as proof of resolution.
+                </p>
+
+                <form
+                    action="{{ url_for('reply_to_complaint', complaint_id=complaint.id) }}"
+                    method="POST"
+                    enctype="multipart/form-data">
+
+                    <label>Work Completion Message</label>
+
+                    <textarea
+                        name="message"
+                        rows="4"
+                        placeholder="Describe how the complaint was resolved..."
+                        required></textarea>
+
+                    <br><br>
+
+                    <label>Upload Completed Work Photograph</label>
+
+                    <input
+                        type="file"
+                        name="reply_image"
+                        accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                        required>
+
+                    <br><br>
+
+                    <button type="submit" class="btn btn-success">
+                        Send Resolution to Citizen
+                    </button>
+
+                </form>
+            </div>
+
+            {% endif %}
+
+            <!-- OFFICIAL REPLIES VISIBLE TO CITIZENS -->
+
+            {% if replies %}
+            <div class="detail-card">
+                <h3>Official Responses & Work Completion Proof</h3>
+
+                {% for reply in replies %}
+
+                    <div class="official-reply">
+                        <h4>Response from Panchayat Official</h4>
+
+                        <p>{{ reply.message }}</p>
+
+                        {% if reply.image_filename %}
+                            <img
+                                src="{{ url_for('uploaded_file', filename=reply.image_filename) }}"
+                                alt="Official work completion photograph"
+                                style="max-width:100%; height:auto; border-radius:12px;">
+                        {% endif %}
+
+                        <small>Reply date: {{ reply.created_at }}</small>
+                    </div>
+
+                    <hr>
+
+                {% endfor %}
+            </div>
+            {% endif %}
+
+        </div>
+
+        <div class="detail-card">
+            <h3>Complaint Progress</h3>
+
+            <div class="timeline">
+
+                {% for update in updates %}
+                    <div class="timeline-item">
+                        <span class="timeline-dot"></span>
+
+                        <b>{{ update.status }}</b>
+                        <p>{{ update.message }}</p>
+
+                        <small>{{ update.created_at }}</small>
+                    </div>
+                {% endfor %}
+
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

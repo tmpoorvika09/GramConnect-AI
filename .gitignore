@@ -1,0 +1,11 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+gramconnect.db
+uploads/*
+!uploads/.gitkeep
+app_backup.py
+app_mysql_backup.py
+database/db_backup.py

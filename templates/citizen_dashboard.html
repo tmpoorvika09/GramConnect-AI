@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+
+{% block title %}My Dashboard | GramConnect AI{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-page container">
+
+    <div class="dashboard-heading">
+
+        <div>
+            <span class="eyebrow">CITIZEN DASHBOARD</span>
+
+            <h1>Your Complaint Dashboard</h1>
+
+            <p>
+                Manage your complaints and follow their progress.
+            </p>
+        </div>
+
+        <a href="{{ url_for('new_complaint') }}"
+           class="btn btn-main">
+
+            + Report New Issue
+
+        </a>
+
+    </div>
+
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <small>TOTAL COMPLAINTS</small>
+            <h2>{{ complaints|length }}</h2>
+            <span>Submitted by you</span>
+        </div>
+
+        <div class="stat-card">
+            <small>IN PROGRESS</small>
+            <h2>
+                {{ complaints|selectattr('status','equalto','In Progress')|list|length }}
+            </h2>
+            <span>Being worked on</span>
+        </div>
+
+        <div class="stat-card">
+            <small>RESOLVED</small>
+            <h2>
+                {{ complaints|selectattr('status','equalto','Resolved')|list|length }}
+            </h2>
+            <span>Completed complaints</span>
+        </div>
+
+    </div>
+
+
+    <div class="list-heading">
+
+        <h2>My Complaints</h2>
+
+        <span>{{ complaints|length }} records</span>
+
+    </div>
+
+
+    {% if complaints %}
+
+        <div class="complaint-list">
+
+            {% for complaint in complaints %}
+
+                <a href="{{ url_for('complaint_detail', complaint_id=complaint.id) }}"
+                   class="complaint-item">
+
+                    <div class="complaint-icon">
+                        📋
+                    </div>
+
+                    <div class="complaint-info">
+
+                        <small>{{ complaint.tracking_code }}</small>
+
+                        <h4>{{ complaint.title }}</h4>
+
+                        <p>
+                            {{ complaint.category }}
+                            · {{ complaint.priority }} Priority
+                        </p>
+
+                    </div>
+
+                    <span class="status-badge">
+                        {{ complaint.status }}
+                    </span>
+
+                    <span class="arrow">→</span>
+
+                </a>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+
+            <div>📝</div>
+
+            <h3>No complaints submitted yet.</h3>
+
+            <p>
+                Report your first village issue to get started.
+            </p>
+
+            <a href="{{ url_for('new_complaint') }}"
+               class="btn btn-main">
+
+                Submit Complaint
+
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

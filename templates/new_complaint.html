@@ -1,0 +1,539 @@
+{% extends "base.html" %}
+
+{% block title %}Report an Issue | GramConnect AI{% endblock %}
+
+{% block content %}
+
+<section class="complaint-page container">
+
+    <div class="page-heading">
+
+        <a href="{{ url_for('citizen_dashboard') }}" class="back-link">
+            ← Back to Dashboard
+        </a>
+
+        <span class="eyebrow">CITIZEN SERVICE REQUEST</span>
+
+        <h1>Let's improve your village.</h1>
+
+        <p>
+            Tell us about the problem. We will help route your
+            complaint to the appropriate department.
+        </p>
+
+    </div>
+
+
+    <div class="wizard-card">
+
+        <!-- PROGRESS INDICATOR -->
+
+        <div class="progress-container">
+
+            <div class="progress-line">
+                <span id="progressFill"></span>
+            </div>
+
+            <div class="progress-step active" data-step="1">
+                <span>1</span>
+                <small>Issue</small>
+            </div>
+
+            <div class="progress-step" data-step="2">
+                <span>2</span>
+                <small>Location</small>
+            </div>
+
+            <div class="progress-step" data-step="3">
+                <span>3</span>
+                <small>Photos</small>
+            </div>
+
+            <div class="progress-step" data-step="4">
+                <span>4</span>
+                <small>Review</small>
+            </div>
+
+        </div>
+
+
+        <form method="POST"
+              action="{{ url_for('new_complaint') }}"
+              enctype="multipart/form-data"
+              id="complaintForm">
+
+
+            <!-- STEP 1 -->
+
+            <section class="wizard-panel active" data-panel="1">
+
+                <div class="step-label">STEP 01 / COMPLAINT</div>
+
+                <h2>What is the issue?</h2>
+
+                <p class="step-description">
+                    Give your complaint a short title and select
+                    the category that matches your problem.
+                </p>
+
+
+                <label class="form-label">
+                    Complaint Title <span class="required">*</span>
+                </label>
+
+                <input type="text"
+                       class="form-control"
+                       name="title"
+                       id="title"
+                       maxlength="180"
+                       placeholder="Example: Road damaged near school"
+                       required>
+
+
+                <div class="category-heading">
+
+                    <label class="form-label">
+                        Select Complaint Category
+                        <span class="required">*</span>
+                    </label>
+
+                    <small>Choose one category</small>
+
+                </div>
+
+
+                <div class="category-grid">
+
+                    <button type="button"
+                            class="category-card"
+                            data-category="Road">
+
+                        <span>🛣️</span>
+                        <b>Road</b>
+                        <small>Road damage and potholes</small>
+
+                    </button>
+
+
+                    <button type="button"
+                            class="category-card"
+                            data-category="Water Supply">
+
+                        <span>💧</span>
+                        <b>Water Supply</b>
+                        <small>Water shortage and leakage</small>
+
+                    </button>
+
+
+                    <button type="button"
+                            class="category-card"
+                            data-category="Electricity">
+
+                        <span>💡</span>
+                        <b>Electricity</b>
+                        <small>Power and street lights</small>
+
+                    </button>
+
+
+                    <button type="button"
+                            class="category-card"
+                            data-category="Drainage">
+
+                        <span>🚰</span>
+                        <b>Drainage</b>
+                        <small>Blocked drains and sewage</small>
+
+                    </button>
+
+
+                    <button type="button"
+                            class="category-card"
+                            data-category="Sanitation">
+
+                        <span>🧹</span>
+                        <b>Sanitation</b>
+                        <small>Public cleanliness</small>
+
+                    </button>
+
+
+                    <button type="button"
+                            class="category-card"
+                            data-category="Waste Management">
+
+                        <span>♻️</span>
+                        <b>Waste Management</b>
+                        <small>Garbage collection</small>
+
+                    </button>
+
+
+                    <button type="button"
+                            class="category-card"
+                            data-category="Public Facilities">
+
+                        <span>🏛️</span>
+                        <b>Public Facilities</b>
+                        <small>Public buildings and facilities</small>
+
+                    </button>
+
+
+                    <button type="button"
+                            class="category-card"
+                            data-category="Other">
+
+                        <span>＋</span>
+                        <b>Other</b>
+                        <small>Other village concerns</small>
+
+                    </button>
+
+                </div>
+
+
+                <input type="hidden"
+                       name="category"
+                       id="category"
+                       required>
+
+            </section>
+
+
+
+            <!-- STEP 2 -->
+
+            <section class="wizard-panel" data-panel="2">
+
+                <div class="step-label">STEP 02 / LOCATION</div>
+
+                <h2>Where is the problem?</h2>
+
+                <p class="step-description">
+                    Add location details so the Panchayat team
+                    can identify the exact area.
+                </p>
+
+
+                <div class="form-grid">
+
+                    <div>
+
+                        <label class="form-label">
+                            Village Name <span class="required">*</span>
+                        </label>
+
+                        <input type="text"
+                               name="village"
+                               id="village"
+                               class="form-control"
+                               placeholder="Enter village name"
+                               required>
+
+                    </div>
+
+
+                    <div>
+
+                        <label class="form-label">
+                            Gram Panchayat <span class="required">*</span>
+                        </label>
+
+                        <input type="text"
+                               name="gram_panchayat"
+                               id="gram_panchayat"
+                               class="form-control"
+                               placeholder="Enter Panchayat name"
+                               required>
+
+                    </div>
+
+
+                    <div>
+
+                        <label class="form-label">
+                            Ward Number
+                        </label>
+
+                        <input type="text"
+                               name="ward"
+                               id="ward"
+                               class="form-control"
+                               placeholder="Example: Ward 4">
+
+                    </div>
+
+
+                    <div>
+
+                        <label class="form-label">
+                            Nearby Landmark
+                        </label>
+
+                        <input type="text"
+                               name="landmark"
+                               id="landmark"
+                               class="form-control"
+                               placeholder="School, temple, bus stop">
+
+                    </div>
+
+                </div>
+
+
+                <div class="location-info">
+
+                    <span>📍</span>
+
+                    <div>
+                        <b>Location information</b>
+
+                        <p>
+                            Accurate location details help officials
+                            find the problem and plan a visit.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <label class="form-label mt-4">
+                    Describe the Problem
+                    <span class="required">*</span>
+                </label>
+
+                <textarea name="description"
+                          id="description"
+                          class="form-control"
+                          rows="5"
+                          minlength="15"
+                          maxlength="2000"
+                          placeholder="Explain what happened, where it happened and how it affects people..."
+                          required></textarea>
+
+
+                <div class="character-count">
+                    <span>Please provide clear information.</span>
+                    <span id="charCount">0 / 2000</span>
+                </div>
+
+            </section>
+
+
+
+            <!-- STEP 3 -->
+
+            <section class="wizard-panel" data-panel="3">
+
+                <div class="step-label">STEP 03 / PHOTOGRAPHS</div>
+
+                <h2>Show us the problem.</h2>
+
+                <p class="step-description">
+                    Upload photographs to help officials understand
+                    the issue. This step is optional.
+                </p>
+
+
+                <label class="upload-area" id="uploadArea">
+
+                    <input type="file"
+                           name="photos"
+                           id="photos"
+                           accept="image/jpeg,image/png,image/webp"
+                           multiple
+                           hidden>
+
+                    <div class="upload-icon">↑</div>
+
+                    <h4>Drag and drop your photos here</h4>
+
+                    <p>
+                        Or <u>browse files</u> from your device
+                    </p>
+
+                    <small>
+                        JPG, PNG, WEBP · Maximum 5 photos · 5 MB each
+                    </small>
+
+                </label>
+
+
+                <div class="photo-preview" id="photoPreview"></div>
+
+
+                <div class="upload-note">
+                    Your photographs will be attached to the complaint.
+                </div>
+
+            </section>
+
+
+
+            <!-- STEP 4 -->
+
+            <section class="wizard-panel" data-panel="4">
+
+                <div class="step-label">STEP 04 / FINAL REVIEW</div>
+
+                <h2>Review your complaint.</h2>
+
+                <p class="step-description">
+                    Check your details before submitting the complaint.
+                </p>
+
+
+                <div class="review-card">
+
+                    <div class="review-header">
+                        <h4>Complaint Information</h4>
+
+                        <button type="button" data-edit="1">
+                            Edit
+                        </button>
+                    </div>
+
+                    <div class="review-field">
+                        <small>COMPLAINT TITLE</small>
+                        <b id="reviewTitle">-</b>
+                    </div>
+
+                    <div class="review-field">
+                        <small>CATEGORY</small>
+                        <b id="reviewCategory">-</b>
+                    </div>
+
+                </div>
+
+
+                <div class="review-card">
+
+                    <div class="review-header">
+                        <h4>Location Details</h4>
+
+                        <button type="button" data-edit="2">
+                            Edit
+                        </button>
+                    </div>
+
+                    <div class="review-grid">
+
+                        <div class="review-field">
+                            <small>VILLAGE</small>
+                            <b id="reviewVillage">-</b>
+                        </div>
+
+                        <div class="review-field">
+                            <small>GRAM PANCHAYAT</small>
+                            <b id="reviewPanchayat">-</b>
+                        </div>
+
+                        <div class="review-field">
+                            <small>WARD</small>
+                            <b id="reviewWard">-</b>
+                        </div>
+
+                        <div class="review-field">
+                            <small>LANDMARK</small>
+                            <b id="reviewLandmark">-</b>
+                        </div>
+
+                    </div>
+
+                    <div class="review-field mt-3">
+                        <small>DESCRIPTION</small>
+                        <p id="reviewDescription">-</p>
+                    </div>
+
+                </div>
+
+
+                <div class="review-card">
+
+                    <div class="review-header">
+                        <h4>Uploaded Photographs</h4>
+
+                        <button type="button" data-edit="3">
+                            Edit
+                        </button>
+                    </div>
+
+                    <p id="reviewPhotos">No photos attached.</p>
+
+                </div>
+
+
+                <label class="confirmation">
+
+                    <input type="checkbox" id="confirmCheck">
+
+                    <span>
+                        I confirm that the information provided
+                        is correct to the best of my knowledge.
+                    </span>
+
+                </label>
+
+            </section>
+
+
+
+            <!-- FORM NAVIGATION -->
+
+            <div class="wizard-footer">
+
+                <button type="button"
+                        class="btn-previous"
+                        id="previousBtn"
+                        disabled>
+
+                    ← Previous
+
+                </button>
+
+
+                <span id="stepCounter">
+                    Step 1 of 4
+                </span>
+
+
+                <button type="button"
+                        class="btn-next"
+                        id="nextBtn">
+
+                    Continue →
+
+                </button>
+
+
+                <button type="submit"
+                        class="btn-next hidden"
+                        id="submitBtn">
+
+                    Submit Complaint →
+
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+
+    <div class="help-text">
+        Need assistance? Visit your Gram Panchayat office.
+    </div>
+
+</section>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+<script src="{{ url_for('static', filename='js/wizard.js') }}"></script>
+
+{% endblock %}

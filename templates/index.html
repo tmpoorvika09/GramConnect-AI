@@ -1,0 +1,206 @@
+{% extends "base.html" %}
+
+{% block title %}GramConnect AI | Home{% endblock %}
+
+{% block content %}
+
+<section class="hero-section">
+
+    <div class="container hero-content">
+
+        <div class="hero-text">
+
+            <span class="eyebrow">
+                YOUR VILLAGE. YOUR VOICE. YOUR CHANGE.
+            </span>
+
+            <h1>
+                Building Better Villages
+                <span>Through Technology.</span>
+            </h1>
+
+            <p>
+                A smart Gram Panchayat platform where citizens
+                can report local problems, track complaints and
+                stay connected with their village administration.
+            </p>
+
+            <div class="hero-buttons">
+
+                {% if current_user.get('user_id') %}
+
+                    <a href="{{ url_for('new_complaint') }}"
+                       class="btn btn-main">
+                        Report a Problem →
+                    </a>
+
+                    <a href="{{ url_for('citizen_dashboard') }}"
+                       class="btn btn-outline-green">
+                        My Dashboard
+                    </a>
+
+                {% else %}
+
+                    <a href="{{ url_for('register') }}"
+                       class="btn btn-main">
+                        Get Started →
+                    </a>
+
+                    <a href="{{ url_for('login') }}"
+                       class="btn btn-outline-green">
+                        Login
+                    </a>
+
+                {% endif %}
+
+            </div>
+
+            <div class="hero-points">
+                <span>✓ Easy complaint registration</span>
+                <span>✓ AI-assisted routing</span>
+                <span>✓ Complaint tracking</span>
+            </div>
+
+        </div>
+
+
+        <div class="hero-image-card">
+
+            <div class="village-illustration">
+
+                <div class="sun"></div>
+
+                <div class="hill hill-one"></div>
+                <div class="hill hill-two"></div>
+
+                <div class="panchayat-building">
+
+                    <div class="building-roof"></div>
+
+                    <div class="building-body">
+
+                        <div class="building-title">
+                            GRAM PANCHAYAT
+                        </div>
+
+                        <div class="building-door"></div>
+
+                        <div class="building-window"></div>
+
+                    </div>
+
+                </div>
+
+                <div class="illustration-tree tree-one">🌳</div>
+                <div class="illustration-tree tree-two">🌳</div>
+
+            </div>
+
+            <div class="illustration-caption">
+
+                <div>
+                    <h5>One platform. One community.</h5>
+                    <p>Working together for better villages.</p>
+                </div>
+
+                <span class="success-icon">✓</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="container features-section">
+
+    <div class="section-heading">
+
+        <span class="eyebrow">OUR SERVICES</span>
+
+        <h2>How GramConnect AI Works</h2>
+
+        <p>
+            Simple steps to bring citizens and Panchayat officials
+            closer together.
+        </p>
+
+    </div>
+
+
+    <div class="feature-grid">
+
+        <div class="feature-card">
+
+            <div class="feature-icon">✎</div>
+
+            <h3>Report Complaints</h3>
+
+            <p>
+                Citizens can report road, water, electricity,
+                drainage and other village problems.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">✧</div>
+
+            <h3>AI Assistance</h3>
+
+            <p>
+                AI-assisted classification suggests complaint
+                priority and the appropriate department.
+            </p>
+
+        </div>
+
+
+        <div class="feature-card">
+
+            <div class="feature-icon">↗</div>
+
+            <h3>Track Progress</h3>
+
+            <p>
+                Citizens can follow complaint status and
+                receive updates from officials.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="call-to-action">
+
+    <div class="container cta-content">
+
+        <div>
+
+            <h2>Your Village Deserves Better.</h2>
+
+            <p>
+                Report an issue and become part of the solution.
+            </p>
+
+        </div>
+
+        <a href="{{ url_for('new_complaint') if current_user.get('user_id') else url_for('register') }}"
+           class="btn btn-light btn-lg">
+
+            Submit a Complaint →
+
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

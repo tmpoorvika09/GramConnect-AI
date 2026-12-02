@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}Official Dashboard | GramConnect AI{% endblock %}
+
+{% block content %}
+
+<section class="dashboard-page container">
+
+    <div class="dashboard-heading">
+
+        <div>
+
+            <span class="eyebrow">GRAM PANCHAYAT ADMINISTRATION</span>
+
+            <h1>Complaint Management</h1>
+
+            <p>
+                Review citizen complaints and update their progress.
+            </p>
+
+        </div>
+
+    </div>
+
+
+    {% if complaints %}
+
+        <div class="official-list">
+
+            {% for complaint in complaints %}
+
+                <div class="official-card">
+
+                    <div class="official-card-heading">
+
+                        <div>
+
+                            <small>{{ complaint.tracking_code }}</small>
+
+                            <h3>{{ complaint.title }}</h3>
+
+                            <p>
+                                {{ complaint.category }}
+                                · {{ complaint.village }}
+                                · {{ complaint.gram_panchayat }}
+                            </p>
+
+                        </div>
+
+                        <span class="status-badge">
+                            {{ complaint.status }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="ai-assessment">
+
+                        <div>
+                            <small>AI SUGGESTED PRIORITY</small>
+                            <b>{{ complaint.priority }}</b>
+                        </div>
+
+                        <div>
+                            <small>SUGGESTED DEPARTMENT</small>
+                            <b>{{ complaint.assigned_department }}</b>
+                        </div>
+
+                        <a href="{{ url_for('complaint_detail', complaint_id=complaint.id) }}">
+                            View Details →
+                        </a>
+
+                    </div>
+
+
+                    <form
+                        method="POST"
+                        action="{{ url_for('update_complaint', complaint_id=complaint.id) }}"
+                        class="update-form">
+
+                        <select name="status" class="form-select" required>
+
+                            <option value="Under Review">
+                                Under Review
+                            </option>
+
+                            <option value="In Progress">
+                                In Progress
+                            </option>
+
+                            <option value="Resolved">
+                                Resolved
+                            </option>
+
+                            <option value="Rejected">
+                                Rejected
+                            </option>
+
+                        </select>
+
+
+                        <input type="text"
+                               name="note"
+                               class="form-control"
+                               placeholder="Write an update for the citizen">
+
+
+                        <button type="submit" class="btn btn-main">
+                            Update Status
+                        </button>
+
+                    </form>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+
+            <h3>No complaints received.</h3>
+
+            <p>New citizen complaints will appear here.</p>
+
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}
